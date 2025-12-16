@@ -54,7 +54,7 @@
 #include "ExecCommand_fp.h"
 #include "Manufacture_fp.h"
 #include "Platform.h"
-#include "Platform_fp.h"
+//#include "Platform_fp.h"
 #include "_TPM_Init_fp.h"
 
 jmp_buf s_jumpBuffer;
@@ -65,7 +65,7 @@ void _plat__RunCommand(uint32_t requestSize, unsigned char *request,
   ExecuteCommand(requestSize, request, responseSize, response);
 }
 
-_Noreturn void _plat__Fail(void) { longjmp(&s_jumpBuffer[0], 1); }
+// _Noreturn void _plat__Fail(void) { longjmp(&s_jumpBuffer[0], 1); }
 
 void _plat__Reset(bool forceManufacture) {
   // We ignore errors, as we don't care if the TPM has been Manufactured before.

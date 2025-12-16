@@ -132,11 +132,11 @@ uint64_t _plat__TimerRead() {
   return s_tpmTime;
 }
 
-bool _plat__TimerWasReset() {
-  bool retVal = s_timerReset;
-  s_timerReset = false;
-  return retVal;
-}
+// bool _plat__TimerWasReset() {
+//   bool retVal = s_timerReset;
+//   s_timerReset = false;
+//   return retVal;
+// }
 
 void _plat__ClockAdjustRate(int adjust) {
   // We expect the caller should only use a fixed set of constant values to
