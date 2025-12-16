@@ -44,38 +44,38 @@
 #include <string.h>
 
 #include "PlatformData.h"
-#include "Platform_fp.h"
+//#include "Platform_fp.h"
 
 unsigned char s_NV[NV_MEMORY_SIZE];
 
-void _plat__NvMemoryRead(unsigned int start, unsigned int size, void *data) {
-  assert(start + size <= NV_MEMORY_SIZE);
-  memcpy(data, &s_NV[start], size);
-  return;
-}
+// void _plat__NvMemoryRead(unsigned int start, unsigned int size, void *data) {
+//   assert(start + size <= NV_MEMORY_SIZE);
+//   memcpy(data, &s_NV[start], size);
+//   return;
+// }
 
 int _plat__NvIsDifferent(unsigned int start, unsigned int size, void *data) {
   return (memcmp(&s_NV[start], data, size) != 0);
 }
 
-bool _plat__NvMemoryWrite(unsigned int start, unsigned int size, void *data) {
-  if (start + size <= NV_MEMORY_SIZE) {
-    memcpy(&s_NV[start], data, size);
-    return true;
-  }
-  return false;
-}
+// bool _plat__NvMemoryWrite(unsigned int start, unsigned int size, void *data) {
+//   if (start + size <= NV_MEMORY_SIZE) {
+//     memcpy(&s_NV[start], data, size);
+//     return true;
+//   }
+//   return false;
+// }
 
-void _plat__NvMemoryClear(unsigned int start, unsigned int size) {
-  assert(start + size <= NV_MEMORY_SIZE);
-  // In this implementation, assume that the erase value for NV is all 1s
-  memset(&s_NV[start], 0xff, size);
-}
+// void _plat__NvMemoryClear(unsigned int start, unsigned int size) {
+//   assert(start + size <= NV_MEMORY_SIZE);
+//   // In this implementation, assume that the erase value for NV is all 1s
+//   memset(&s_NV[start], 0xff, size);
+// }
 
-void _plat__NvMemoryMove(unsigned int sourceOffset, unsigned int destOffset,
-                         unsigned int size) {
-  assert(sourceOffset + size <= NV_MEMORY_SIZE);
-  assert(destOffset + size <= NV_MEMORY_SIZE);
-  memmove(&s_NV[destOffset], &s_NV[sourceOffset], size);
-  return;
-}
+// void _plat__NvMemoryMove(unsigned int sourceOffset, unsigned int destOffset,
+//                          unsigned int size) {
+//   assert(sourceOffset + size <= NV_MEMORY_SIZE);
+//   assert(destOffset + size <= NV_MEMORY_SIZE);
+//   memmove(&s_NV[destOffset], &s_NV[sourceOffset], size);
+//   return;
+// }

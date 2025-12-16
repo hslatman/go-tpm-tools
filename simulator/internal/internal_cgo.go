@@ -6,7 +6,16 @@ package internal
 // // Directories containing .h files in the simulator source
 // #cgo CFLAGS: -I ../ms-tpm-20-ref/Samples/Google
 // #cgo CFLAGS: -I ../ms-tpm-20-ref/TPMCmd/tpm/include
-// #cgo CFLAGS: -I ../ms-tpm-20-ref/TPMCmd/tpm/include/prototypes
+// #cgo CFLAGS: -I ../ms-tpm-20-ref/TPMCmd/tpm/include/private
+// #cgo CFLAGS: -I ../ms-tpm-20-ref/TPMCmd/tpm/include/private/prototypes
+// #cgo CFLAGS: -I ../ms-tpm-20-ref/TPMCmd/tpm/include/tpm_public
+// #cgo CFLAGS: -I ../ms-tpm-20-ref/TPMCmd/tpm/cryptolibs/common/include
+// #cgo CFLAGS: -I ../ms-tpm-20-ref/TPMCmd/tpm/cryptolibs/Ossl/include
+// #cgo CFLAGS: -I ../ms-tpm-20-ref/TPMCmd/tpm/cryptolibs/TpmBigNum/include
+// #cgo CFLAGS: -I ../ms-tpm-20-ref/TPMCmd/TpmConfiguration
+// #cgo CFLAGS: -I ../ms-tpm-20-ref/TPMCmd/TpmConfiguration/TpmConfiguration
+// #cgo CFLAGS: -I ../ms-tpm-20-ref/TPMCmd/tpm/include/platform_interface
+// #cgo CFLAGS: -I ../ms-tpm-20-ref/TPMCmd/tpm/include/platform_interface/prototypes
 // // Allows simulator.c to import files without repeating the source repo path.
 // #cgo CFLAGS: -I ../ms-tpm-20-ref/Samples/Google
 // #cgo CFLAGS: -I ../ms-tpm-20-ref/TPMCmd/tpm/src
@@ -21,6 +30,10 @@ package internal
 // // Silence openssl deprecation warnings for ms-tpm-20-ref
 // #cgo CFLAGS: -Wno-deprecated-declarations
 // // Link against the system OpenSSL
+// #cgo CFLAGS: -DSYM_LIB=Ossl
+// #cgo CFLAGS: -DHASH_LIB=Ossl
+// #cgo CFLAGS: -DMATH_LIB=TpmBigNum
+// #cgo CFLAGS: -DBN_MATH_LIB=Ossl
 // #cgo CFLAGS: -DDEBUG=YES
 // #cgo CFLAGS: -DSIMULATION=NO
 // #cgo CFLAGS: -DCOMPILER_CHECKS=DEBUG
@@ -88,7 +101,7 @@ func RunCommand(cmd []byte) ([]byte, error) {
 		&responseSize, &responsePtr)
 	// As long as NO_FAIL_TRACE is not defined, debug error information is
 	// written to certain global variables on internal failure.
-	if C.g_inFailureMode == C.TRUE {
+	if C._plat__InFailureMode() == C.TRUE {
 		return nil, errors.New("unknown internal failure")
 	}
 	if response != unsafe.Pointer(responsePtr) {
